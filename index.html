@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPme — Get your QR pass</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#fff;display:grid;place-items:center;min-height:100vh}
+.card{background:#fff;color:#111;max-width:440px;width:92%;border-radius:20px;padding:32px;box-shadow:0 20px 60px #0008}
+h1{margin:0 0 8px;font-size:34px}.sub{color:#555;line-height:1.5}
+label{font-weight:600;display:block;margin:22px 0 8px}
+input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:12px;font-size:16px}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.steps{margin-top:24px;color:#444;line-height:1.9;font-size:15px}
+.msg{margin-top:16px;padding:14px;border-radius:12px;display:none;line-height:1.5}
+.ok{background:#e8f7ee;color:#14532d}.err{background:#fdecec;color:#7f1d1d}
+small{color:#888}
+</style></head><body>
+<main class="card">
+<h1>IPme</h1>
+<p class="sub">Register with your email to get your unique QR pass after approval.</p>
+<form id="f">
+<label for="email">Email address</label>
+<input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
+<button type="submit">Register for QR pass</button>
+</form>
+<div id="msg" class="msg"></div>
+<div class="steps">
+<div>1. Submit your email</div>
+<div>2. Confirmation email — submission received, waiting for approval</div>
+<div>3. After approval, your unique QR code is emailed to you</div>
+</div>
+<p><small>One email, one unique QR code. Your email is used only for this registration.</small></p>
+</main>
+<script>
+// CONFIG: set this later when database/approval backend is connected (e.g. Google Apps Script / Supabase / Cloudflare).
+// Example: const API_URL = "https://script.google.com/macros/s/XXXX/exec";
+const API_URL = "";
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err');msg.style.display='block';}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=document.getElementById('email').value.trim();
+ if(!API_URL){show('Registration system is being connected. Please try again later. (Frontend ready — backend not connected yet.)',false);return;}
+ try{
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok) show('Thank you. Your submission was received successfully and is waiting for approval. A confirmation email has been sent to '+email+'.',true);
+  else show(d.error||'Submission failed. Please try again.',false);
+ }catch(_){show('Network error. Please try again.',false);}
+});
+</script></body></html>
