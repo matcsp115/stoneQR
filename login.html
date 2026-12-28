@@ -1,16 +1,10 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoneVerse Subscriber Login</title>
-<style>body{font-family:Arial;margin:0;background:url(background.jpg) center/cover fixed;min-height:100vh}main{max-width:980px;margin:auto;padding:28px}.card{background:rgba(255,255,255,.94);border-radius:18px;padding:26px;margin:18px 0}input{padding:12px;margin:5px;width:42%}button{padding:12px 22px;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.q{border-radius:14px;padding:18px;color:#111;min-height:110px}.q b{font-size:19px}</style></head>
-<body><main><section class="card"><h1>StoneVerse</h1><p>Subscriber login — approved email + QR code</p>
-<input id="email" placeholder="Email"><input id="code" placeholder="IP-XXXXXX"><button onclick="login()">Login</button><p id="msg"></p></section>
-<section class="card"><h2>Quarry & Stone List</h2><p>After Sign In, subscribers can view quarry types and their stone.</p><div class="grid" id="grid"></div></section></main>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoneVerse — Signed In</title>
+<style>body{font-family:Arial;margin:0;background:url(background.jpg) center/cover fixed;min-height:100vh}main{max-width:980px;margin:auto;padding:28px}.card{background:rgba(255,255,255,.94);border-radius:18px;padding:26px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.q{display:block;border-radius:14px;padding:18px;color:#111;min-height:110px;text-decoration:none}.q b{font-size:19px}</style></head>
+<body><main><section class="card"><h1>StoneVerse</h1><p id="welcome">Signed in ✅</p></section>
+<section class="card"><h2>Approved Quarry List</h2><p>Select a quarry — each quarry has its own page.</p><div class="grid" id="grid"></div></section></main>
 <script>
-const API='https://script.google.com/macros/s/AKfycbzPY-GUcMDZJi6osk7eD62UJAPvYHI_CisZw_PpZMtUe0x9P4pVQcB3MRoz37cJGiGU/exec';
-const quarries=[
-['Italian Carrara','Stone: Carrara White marble · Quarry: Apuan Alps, Italy','#f2f2f0'],['Calacatta','Stone: Calacatta marble · Quarry: Apuan Alps, Italy','#faf6ec'],
-['Giallo Veneziano','Stone: Giallo Veneziano granite · Quarry: Espírito Santo, Brazil','#e8c877'],['Azul Macaúbas','Stone: Azul Macaúbas quartzite · Quarry: Bahia, Brazil','#7fb2d9'],
-['Udaipur Green','Stone: Udaipur Green marble · Quarry: Rajasthan, India','#9fc5a8'],['Nero Marquina','Stone: Nero Marquina marble · Quarry: Basque Country, Spain','#444;color:#fff'],
-['Estremoz Pink','Stone: Estremoz Pink marble · Quarry: Estremoz, Portugal','#efc3cb'],['Thassos','Stone: Thassos White marble · Quarry: Thassos Island, Greece','#ffffff']];
-grid.innerHTML=quarries.map(q=>`<div class="q" style="background:${q[2]}"><b>${q[0]}</b><p>${q[1]}</p></div>`).join('');
-const p=new URLSearchParams(location.search);if(p.get('email'))email.value=p.get('email');if(p.get('code'))code.value=p.get('code');
-async function login(){msg.textContent='Checking...';const r=await fetch(API+'?verify=1&email='+encodeURIComponent(email.value.trim().toLowerCase())+'&code='+encodeURIComponent(code.value.trim().toUpperCase()));const d=await r.json();msg.textContent=d.ok?'Welcome ✅ Subscriber access approved.':'Not approved / code does not match.';}
-if(p.get('email')&&p.get('code'))login();</script></body></html>
+const p=new URLSearchParams(location.search);
+if(p.get('email'))welcome.textContent='Signed in ✅ '+p.get('email');
+const quarries=[['Italian Carrara','Carrara White marble · Apuan Alps, Italy','#f2f2f0'],['Calacatta','Calacatta marble · Apuan Alps, Italy','#faf6ec'],['Giallo Veneziano','Golden granite · Espírito Santo, Brazil','#e8c877'],['Azul Macaúbas','Blue quartzite · Bahia, Brazil','#7fb2d9'],['Udaipur Green','Green marble · Rajasthan, India','#9fc5a8'],['Nero Marquina','Black marble · Basque Country, Spain','#444;color:#fff'],['Estremoz Pink','Pink marble · Estremoz, Portugal','#efc3cb'],['Thassos','Thassos White marble · Thassos Island, Greece','#ffffff']];
+grid.innerHTML=quarries.map(q=>`<a class="q" style="background:${q[2]}" href="quarry.html?name=${encodeURIComponent(q[0])}&email=${encodeURIComponent(p.get('email')||'')}&code=${encodeURIComponent(p.get('code')||'')}"><b>${q[0]}</b><p>${q[1]}</p><p>Open quarry page →</p></a>`).join('');
+</script></body></html>
