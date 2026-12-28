@@ -9,7 +9,7 @@ if(p.get('email'))email.value=p.get('email'); if(p.get('code'))code.value=p.get(
 async function check(){msg.textContent='Checking...';
  const r=await fetch(API+'?verify=1&email='+encodeURIComponent(email.value.trim().toLowerCase())+'&code='+encodeURIComponent(code.value.trim().toUpperCase()));
  const d=await r.json();
- if(d.ok){box.innerHTML='<h2>Welcome, subscriber ✅</h2><p>'+d.email+'</p><p>Code: '+d.code+'</p><p>Subscriber information page — content can be updated anytime without changing your QR.</p>';}
+ if(d.ok){location.href='login.html?email='+encodeURIComponent(d.email)+'&code='+encodeURIComponent(d.code);}
  else msg.textContent='Not approved / code does not match.';}
 if(p.get('email')&&p.get('code'))check();
 </script></body></html>
