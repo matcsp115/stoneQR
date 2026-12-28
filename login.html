@@ -11,5 +11,6 @@ const quarries=[
 ['Udaipur Green','Green marble · India','#9fc5a8'],['Nero Marquina','Black marble · Spain','#444;color:#fff'],
 ['Estremoz Pink','Pink marble · Portugal','#efc3cb'],['Thassos','Pure white marble · Greece','#ffffff']];
 grid.innerHTML=quarries.map(q=>`<div class="q" style="background:${q[2]}"><b>${q[0]}</b><p>${q[1]}</p></div>`).join('');
+const p=new URLSearchParams(location.search);if(p.get('email'))email.value=p.get('email');if(p.get('code'))code.value=p.get('code');
 async function login(){msg.textContent='Checking...';const r=await fetch(API+'?verify=1&email='+encodeURIComponent(email.value.trim().toLowerCase())+'&code='+encodeURIComponent(code.value.trim().toUpperCase()));const d=await r.json();msg.textContent=d.ok?'Welcome ✅ Subscriber access approved.':'Not approved / code does not match.';}
-</script></body></html>
+if(p.get('email')&&p.get('code'))login();</script></body></html>
