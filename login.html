@@ -1,10 +1,11 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoneVerse — Signed In</title>
 <style>body{font-family:Arial;margin:0;background:url(background.jpg) center/cover fixed;min-height:100vh}main{max-width:980px;margin:auto;padding:28px}.card{background:rgba(255,255,255,.94);border-radius:18px;padding:26px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.q{display:block;border-radius:14px;padding:18px;color:#111;min-height:110px;text-decoration:none}.q b{font-size:19px}</style></head>
 <body><main><section class="card"><h1>StoneVerse</h1><p id="welcome">Signed in ✅</p></section>
-<section class="card"><h2>Approved Quarry List</h2><p>Select a quarry — each quarry has its own page.</p><div class="grid" id="grid"></div></section></main>
+<section class="card"><h2>Quarry Owners</h2><p>Approved subscriber content — select a quarry owner to view photos and details.</p><div class="grid" id="grid"></div></section></main>
 <script>
 const p=new URLSearchParams(location.search);
 if(p.get('email'))welcome.textContent='Signed in ✅ '+p.get('email');
 const quarries=[['Italian Carrara','Carrara White marble · Apuan Alps, Italy','#f2f2f0'],['Calacatta','Calacatta marble · Apuan Alps, Italy','#faf6ec'],['Giallo Veneziano','Golden granite · Espírito Santo, Brazil','#e8c877'],['Azul Macaúbas','Blue quartzite · Bahia, Brazil','#7fb2d9'],['Udaipur Green','Green marble · Rajasthan, India','#9fc5a8'],['Nero Marquina','Black marble · Basque Country, Spain','#444;color:#fff'],['Estremoz Pink','Pink marble · Estremoz, Portugal','#efc3cb'],['Thassos','Thassos White marble · Thassos Island, Greece','#ffffff']];
-grid.innerHTML=quarries.map(q=>`<a class="q" style="background:${q[2]}" href="quarry.html?name=${encodeURIComponent(q[0])}&email=${encodeURIComponent(p.get('email')||'')}&code=${encodeURIComponent(p.get('code')||'')}"><b>${q[0]}</b><p>${q[1]}</p><p>Open quarry page →</p></a>`).join('');
+const imgs={'Italian Carrara':'option2.jpg','Calacatta':'option1.jpg','Giallo Veneziano':'giallo2.jpg','Azul Macaúbas':'giallo3.jpg','Udaipur Green':'option3.jpg','Nero Marquina':'background.jpg','Estremoz Pink':'giallo1.jpg','Thassos':'option1.jpg'};
+grid.innerHTML=quarries.map(q=>`<a class="q" style="background:${q[2]}" href="quarry.html?name=${encodeURIComponent(q[0])}&email=${encodeURIComponent(p.get('email')||'')}&code=${encodeURIComponent(p.get('code')||'')}"><img src="${imgs[q[0]]}" style="width:100%;height:130px;object-fit:cover;border-radius:10px"><b>${q[0]}</b><p>Quarry owner</p><p>${q[1]}</p><p>Open quarry page →</p></a>`).join('');
 </script></body></html>
