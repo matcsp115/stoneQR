@@ -20,6 +20,7 @@ small{color:#888}
 <form id="f">
 <label for="email">Email address</label>
 <input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
+<div id="signupBox"><label>Contact name</label><input id="contactName" placeholder="Your name"><label>Country for Quarry</label><input id="country" placeholder="e.g. Italy / Brazil / Hong Kong"></div>
 <div id="codeBox" style="display:none"><label for="code">QR code</label><input id="code" placeholder="IP-XXXXXX"></div>
 <button type="submit" id="submitBtn">Sign Up</button>
 </form>
@@ -37,14 +38,14 @@ small{color:#888}
 const API_URL = "https://script.google.com/macros/s/AKfycbzPY-GUcMDZJi6osk7eD62UJAPvYHI_CisZw_PpZMtUe0x9P4pVQcB3MRoz37cJGiGU/exec";
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err');msg.style.display='block';}
-let mode='up';function tab(up){mode=up?'up':'in';tabUp.style.background=up?'#111':'#e5e7eb';tabUp.style.color=up?'#fff':'#111';tabIn.style.background=up?'#e5e7eb':'#111';tabIn.style.color=up?'#111':'#fff';codeBox.style.display=up?'none':'block';submitBtn.textContent=up?'Sign Up':'Sign In';sub.textContent=up?'Sign Up — register with your email to get your unique QR pass after approval.':'Sign In — approved email + QR code.';}
+let mode='up';function tab(up){mode=up?'up':'in';tabUp.style.background=up?'#111':'#e5e7eb';tabUp.style.color=up?'#fff':'#111';tabIn.style.background=up?'#e5e7eb':'#111';tabIn.style.color=up?'#111':'#fff';codeBox.style.display=up?'none':'block';signupBox.style.display=up?'block':'none';submitBtn.textContent=up?'Sign Up':'Sign In';sub.textContent=up?'Sign Up — register with your email to get your unique QR pass after approval.':'Sign In — approved email + QR code.';}
 f.addEventListener('submit',async e=>{
  e.preventDefault();
  if(mode==='in'){location.href='access.html?email='+encodeURIComponent(document.getElementById('email').value.trim().toLowerCase())+'&code='+encodeURIComponent(document.getElementById('code').value.trim().toUpperCase());return;}
  const email=document.getElementById('email').value.trim();
  if(!API_URL){show('Registration system is being connected. Please try again later. (Frontend ready — backend not connected yet.)',false);return;}
  try{
-  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email})});
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email,contactName:document.getElementById('contactName').value.trim(),country:document.getElementById('country').value.trim()})});
   const d=await r.json().catch(()=>({}));
   if(r.ok) show('Thank you. Your submission was received successfully and is waiting for approval. A confirmation email has been sent to '+email+'.',true);
   else show(d.error||'Submission failed. Please try again.',false);
