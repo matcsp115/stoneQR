@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPme QR Generator</title><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{font-family:Arial,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:url(background.jpg) center/cover}main{background:rgba(255,255,255,.92);padding:32px;border-radius:16px;max-width:420px;width:90%;text-align:center}input{width:100%;padding:12px;box-sizing:border-box}button{margin-top:12px;padding:12px 20px;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer}#qr{display:flex;justify-content:center;margin:20px}</style></head>
+<body><main><h1>IPme QR Generator</h1><p>Enter email, code, or any text / link.</p>
+<input id="text" placeholder="IPME:IP-XXXXXX:email@example.com"><br>
+<button onclick="make()">Generate QR</button> <button onclick="download()">Download PNG</button>
+<div id="qr"></div><p><a href="index.html">← IPme registration</a></p></main>
+<script>let q;function make(){document.getElementById('qr').innerHTML='';q=new QRCode(document.getElementById('qr'),{text:document.getElementById('text').value||'IPme',width:300,height:300,correctLevel:QRCode.CorrectLevel.M});}
+function download(){const img=document.querySelector('#qr img');const c=document.querySelector('#qr canvas');const a=document.createElement('a');a.download='ipme-qr.png';a.href=img?img.src:c.toDataURL();a.click();}</script></body></html>
