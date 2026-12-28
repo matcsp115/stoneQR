@@ -7,7 +7,7 @@ const API='https://script.google.com/macros/s/AKfycbzPY-GUcMDZJi6osk7eD62UJAPvYH
 const p=new URLSearchParams(location.search);
 if(p.get('email'))email.value=p.get('email'); if(p.get('code'))code.value=p.get('code');
 async function check(){msg.textContent='Checking...';
- const r=await fetch(API+'?verify=1&email='+encodeURIComponent(email.value.trim().toLowerCase())+'&code='+encodeURIComponent(code.value.trim().toUpperCase()));
+ const r=await fetch(API+'?verify=1&email='+encodeURIComponent(email.value.trim().toLowerCase())+'&code='+encodeURIComponent(code.value.trim().toUpperCase().replace(/^CODE\s*/,'')));
  const d=await r.json();
  if(d.ok){location.href='login.html?email='+encodeURIComponent(d.email)+'&code='+encodeURIComponent(d.code);}
  else msg.textContent='Not approved / code does not match.';}
