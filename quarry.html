@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarry Page</title>
+<style>body{font-family:Arial;margin:0;background:url(background.jpg) center/cover fixed;min-height:100vh}main{max-width:760px;margin:auto;padding:28px}.card{background:rgba(255,255,255,.95);border-radius:18px;padding:30px}</style></head>
+<body><main><section class="card"><p id="welcome">Signed in ✅</p><h1 id="name">Quarry</h1><p id="detail"></p>
+<p>Approved subscriber quarry page. Stone information, photos, specifications and enquiry will be added per quarry.</p>
+<p><a id="back" href="login.html">← Back to approved quarry list</a></p></section></main>
+<script>
+const p=new URLSearchParams(location.search);const n=p.get('name')||'Quarry';
+name.textContent=n;document.title=n+' — StoneVerse';
+if(p.get('email'))welcome.textContent='Signed in ✅ '+p.get('email');
+back.href='login.html?email='+encodeURIComponent(p.get('email')||'')+'&code='+encodeURIComponent(p.get('code')||'');
+const details={'Italian Carrara':'Stone: Carrara White marble. Quarry: Apuan Alps, Italy.','Calacatta':'Stone: Calacatta marble. Quarry: Apuan Alps, Italy.','Giallo Veneziano':'Stone: Giallo Veneziano granite. Quarry: Espírito Santo, Brazil.','Azul Macaúbas':'Stone: Azul Macaúbas quartzite. Quarry: Bahia, Brazil.','Udaipur Green':'Stone: Udaipur Green marble. Quarry: Rajasthan, India.','Nero Marquina':'Stone: Nero Marquina marble. Quarry: Basque Country, Spain.','Estremoz Pink':'Stone: Estremoz Pink marble. Quarry: Estremoz, Portugal.','Thassos':'Stone: Thassos White marble. Quarry: Thassos Island, Greece.'};
+detail.textContent=details[n]||'';
+</script></body></html>
