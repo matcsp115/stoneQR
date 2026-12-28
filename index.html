@@ -32,7 +32,7 @@ small{color:#888}
 <script>
 // CONFIG: set this later when database/approval backend is connected (e.g. Google Apps Script / Supabase / Cloudflare).
 // Example: const API_URL = "https://script.google.com/macros/s/XXXX/exec";
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbzPY-GUcMDZJi6osk7eD62UJAPvYHI_CisZw_PpZMtUe0x9P4pVQcB3MRoz37cJGiGU/exec";
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err');msg.style.display='block';}
 f.addEventListener('submit',async e=>{
@@ -40,7 +40,7 @@ f.addEventListener('submit',async e=>{
  const email=document.getElementById('email').value.trim();
  if(!API_URL){show('Registration system is being connected. Please try again later. (Frontend ready — backend not connected yet.)',false);return;}
  try{
-  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email})});
   const d=await r.json().catch(()=>({}));
   if(r.ok) show('Thank you. Your submission was received successfully and is waiting for approval. A confirmation email has been sent to '+email+'.',true);
   else show(d.error||'Submission failed. Please try again.',false);
