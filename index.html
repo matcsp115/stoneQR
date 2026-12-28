@@ -15,11 +15,13 @@ small{color:#888}
 </style></head><body>
 <main class="card">
 <h1>IPme</h1>
-<p class="sub">Register with your email to get your unique QR pass after approval.</p>
+<div style="display:flex;gap:8px;margin:16px 0"><button type="button" id="tabUp" onclick="tab(1)" style="margin:0">Sign Up</button><button type="button" id="tabIn" onclick="tab(0)" style="margin:0;background:#e5e7eb;color:#111">Sign In</button></div>
+<p class="sub" id="sub">Sign Up — register with your email to get your unique QR pass after approval.</p>
 <form id="f">
 <label for="email">Email address</label>
 <input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
-<button type="submit">Register for QR pass</button>
+<div id="codeBox" style="display:none"><label for="code">QR code</label><input id="code" placeholder="IP-XXXXXX"></div>
+<button type="submit" id="submitBtn">Sign Up</button>
 </form>
 <div id="msg" class="msg"></div>
 <div class="steps">
@@ -35,8 +37,10 @@ small{color:#888}
 const API_URL = "https://script.google.com/macros/s/AKfycbzPY-GUcMDZJi6osk7eD62UJAPvYHI_CisZw_PpZMtUe0x9P4pVQcB3MRoz37cJGiGU/exec";
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err');msg.style.display='block';}
+let mode='up';function tab(up){mode=up?'up':'in';tabUp.style.background=up?'#111':'#e5e7eb';tabUp.style.color=up?'#fff':'#111';tabIn.style.background=up?'#e5e7eb':'#111';tabIn.style.color=up?'#111':'#fff';codeBox.style.display=up?'none':'block';submitBtn.textContent=up?'Sign Up':'Sign In';sub.textContent=up?'Sign Up — register with your email to get your unique QR pass after approval.':'Sign In — approved email + QR code.';}
 f.addEventListener('submit',async e=>{
  e.preventDefault();
+ if(mode==='in'){location.href='access.html?email='+encodeURIComponent(document.getElementById('email').value.trim().toLowerCase())+'&code='+encodeURIComponent(document.getElementById('code').value.trim().toUpperCase());return;}
  const email=document.getElementById('email').value.trim();
  if(!API_URL){show('Registration system is being connected. Please try again later. (Frontend ready — backend not connected yet.)',false);return;}
  try{
